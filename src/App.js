@@ -34,6 +34,8 @@ const App = () => {
 
   const handleSelect = (office) => {
     setSelected(office);
+                setPin('')
+
     setSuggestions([]); // Hide suggestions
   };
 
@@ -54,7 +56,7 @@ const App = () => {
           className="w-full border p-2 rounded"
         />
 
-        {suggestions.length > 0 && (
+        {suggestions.length > 0 ? (
           <ul className="absolute w-full z-10 bg-white border rounded shadow mt-1 max-h-60 overflow-y-auto">
             {suggestions.map((item, index) => (
               <li
@@ -69,21 +71,22 @@ const App = () => {
               </li>
             ))}
           </ul>
-        )}
+        ):
+        <p className="text-red-600 mt-2">No Detail found</p>
+        }
 
-        {error && <p className="text-red-600 mt-2">{error}</p>}
+        {/* {error || !suggestions && <p className="text-red-600 mt-2">{error}</p>} */}
 
-        {selected ? (
+        {selected && (
           <div className="mt-6 p-4 border rounded bg-white shadow">
-            <h3 className="text-lg font-bold mb-2">Selected Post Office Details:</h3>
+            <h3 className="text-lg font-bold mb-2">Selected postal Office detail:</h3>
             <p><strong>City:</strong> {selected.Name}</p>
             <p><strong>Block:</strong> {selected.Block}</p>
             <p><strong>District:</strong> {selected.District}</p>
             <p><strong>State:</strong> {selected.State}</p>
             <p><strong>Pincode:</strong> {selected.Pincode}</p>
           </div>
-        ):
-        <div style={{margin:'20px'}}>No detail found </div>
+        )
         }
       </div>
     </div>
