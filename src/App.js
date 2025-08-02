@@ -85,7 +85,7 @@ const App = () => {
               Selected postal Office detail:
             </h3>
             <p>
-              <strong>City:</strong> {selected.Name}
+              <strong>Postal Address:</strong> {selected.Name}
             </p>
             <p>
               <strong>Block:</strong> {selected.Block}
