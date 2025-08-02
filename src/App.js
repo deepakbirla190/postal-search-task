@@ -10,7 +10,9 @@ const App = () => {
     const fetchData = async () => {
       if (/^[0-9]{6}$/.test(pin)) {
         try {
-          const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+          const res = await fetch(
+            `https://api.postalpincode.in/pincode/${pin}`
+          );
           const data = await res.json();
           if (data[0].Status === "Success") {
             setSuggestions(data[0].PostOffice);
@@ -34,7 +36,7 @@ const App = () => {
 
   const handleSelect = (office) => {
     setSelected(office);
-                setPin('')
+    setPin("");
 
     setSuggestions([]); // Hide suggestions
   };
@@ -71,23 +73,34 @@ const App = () => {
               </li>
             ))}
           </ul>
-        ):
-        <p className="text-red-600 mt-2">No Detail found</p>
-        }
+        ) : (
+          <p className="text-red-600 mt-2">No Detail found</p>
+        )}
 
         {/* {error || !suggestions && <p className="text-red-600 mt-2">{error}</p>} */}
 
         {selected && (
           <div className="mt-6 p-4 border rounded bg-white shadow">
-            <h3 className="text-lg font-bold mb-2">Selected postal Office detail:</h3>
-            <p><strong>City:</strong> {selected.Name}</p>
-            <p><strong>Block:</strong> {selected.Block}</p>
-            <p><strong>District:</strong> {selected.District}</p>
-            <p><strong>State:</strong> {selected.State}</p>
-            <p><strong>Pincode:</strong> {selected.Pincode}</p>
+            <h3 className="text-lg font-bold mb-2">
+              Selected postal Office detail:
+            </h3>
+            <p>
+              <strong>City:</strong> {selected.Name}
+            </p>
+            <p>
+              <strong>Block:</strong> {selected.Block}
+            </p>
+            <p>
+              <strong>District:</strong> {selected.District}
+            </p>
+            <p>
+              <strong>State:</strong> {selected.State}
+            </p>
+            <p>
+              <strong>Pincode:</strong> {selected.Pincode}
+            </p>
           </div>
-        )
-        }
+        )}
       </div>
     </div>
   );
